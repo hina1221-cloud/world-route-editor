@@ -38,3 +38,8 @@ Or give Codex your saved Route JSON to reuse the same layout.
 The offline browser editor, the installable Codex Skill, a sample route, a quick-start README, and an illustrated English guide. The editor works in a modern browser without Codex or Node.js; it defaults to English and also offers Traditional Chinese. The optional Skill requires Codex desktop or CLI and Node.js 18 or later.
 
 This repository is the public guide. [The full installation package is sold on itch.io](https://hina1221.itch.io/world-route-editor).
+
+
+## Updates
+
+Major version updates will be announced separately.
