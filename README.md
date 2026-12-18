@@ -12,18 +12,31 @@ The built-in example starts in **Harbor Village**. Its east exit leads to **Nort
 
 ![Actual generated map PNGs: Harbor Village, Northern Pine Forest, and Stormy Hill](https://img.itch.zone/aW1hZ2UvNTY0MDY4OS8zNDExNTcyMy5wbmc=/original/75fIgS.png)
 
-## Quick start in the browser
+## Quick start in the browser · v1.0.8
 
-1. **Lay out the world.** Click empty space to add an area. Drag an area to reposition it, drag its corner to resize it, or use its menu to choose a village or terrain. Select **Load Example** to follow along.
+1. **Build on a 5 × 5 grid.** Add a map by clicking open space. Drag a card’s center to move it. Drag its lower-right handle to make a flat wide map, a tall map, or a square. The generated terrain follows the card’s proportions.
+2. **Connect roads.** Click one of the 16 outer cells on the first card, then an outer cell on a second card. Each outer cell is a distinct connection point.
+3. **Draw an S or a loop.** Click the pencil on a map card and sketch an S-curve or one continuous closed circle. Click **Save guide**, then **Generate World** to see the resulting walkable corridor or loop. The guide shapes the terrain without painting your sketch onto the map. Keep the circle well clear of the edge for a clean loop.
+4. **Connect two cave entrances.** Add a second card with **Cave** terrain. Open **Cave Markers**, choose **Place Caves**, and place one mouth in any of the 25 cells on each card. Click the two cave icons in order, or drag one onto the other. Generate the world, enter the cave, and return through the paired mouth. You can add other cave pairs for more passages or underground levels.
+5. **Test and save.** Walk with the arrow keys or on-screen arrows. Use **Save Route JSON** to keep the editable plan and **Load Route JSON** to reopen it. Export **World JSON** for connected map data or save an individual map as a **PNG**.
 
-   ![Drag a region to resize it in the editor](https://img.itch.zone/aW1hZ2UvNTY0MDY4OS8zNDExNTM5OC5naWY=/original/kg9vkD.gif)
+## Real v1.0.8 demonstrations
 
-2. **Connect exits and add caves.** Click an exit and then the next area’s entrance. Use **Cave Markers** to place a cave.
+### 1. S-shaped route
 
-   ![Connect exits between regions and place a cave](https://img.itch.zone/aW1hZ2UvNTY0MDY4OS8zNDExNTM5OS5naWY=/original/qzuk5y.gif)
+![S-shaped sketch on the 5 × 5 grid and its generated route](https://img.itch.zone/aW1hZ2UvNTY0MDY4OS8zNDE2MzMxOC5wbmc=/original/6pUOAo.png)
 
-3. **Generate and walk-test.** Select **Generate World** and move with the arrow keys or on-screen controls to check how the routes connect.
-4. **Save and export.** Save Route JSON to reopen your layout, export World JSON for connected map data, or save the selected area as a PNG.
+### 2. Circular route
+
+![Closed circle sketch and the generated walkable loop](https://img.itch.zone/aW1hZ2UvNTY0MDY4OS8zNDE2MzMxNy5wbmc=/original/XN16J6.png)
+
+### 3. Paired caves and an underground map
+
+![Place two cave mouths, connect them, and enter the underground map](https://img.itch.zone/aW1hZ2UvNTY0MDY4OS8zNDE2MzMxOS5wbmc=/original/GBRxpC.png)
+
+### 4. Resize to wide, tall, or square
+
+![Quick demo of dragging the lower-right handle](https://img.itch.zone/aW1hZ2UvNTY0MDY4OS8zNDE2MzM1MS5naWY=/original/zrUjdv.gif)
 
 ## Generate from a prompt in Codex
 
