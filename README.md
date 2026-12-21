@@ -1,5 +1,18 @@
 # World Route Editor
 
+## Version 1.1.3: one route, three ways to build
+
+Build a village on the 5×5 cards, link the exits, and follow an S-shaped woodland trail to a cave marker. Keep the same editable Route JSON through all three workflows.
+
+1. **Lightweight web / 2D:** keep the original generator and exports. Reuse tiles in your game for a smaller download; preview PNGs are not a tileset.
+2. **Polished 2D:** export the selected map and exact anchors to guide GPT art. Match the connected regions without changing playability. Large painted backgrounds can use more memory than reusable tiles.
+3. **Godot 4 3D:** use world data for the walkable layout and the AI concept as art direction. The included demo has been walked from village to cave marker and back. It is a 3D blockout, not automatic image-to-3D, finished art, or a cave interior.
+
+![Painted 2D concept of the sample village, S-shaped trail and cave](https://img.itch.zone/aW1hZ2UvNTY0MDY4OS8zNDM5MjQ0OC5wbmc=/original/zWy%2F4W.png)
+
+[Get the complete v1.1.3 package on itch.io](https://hina1221.itch.io/world-route-editor). This GitHub repository is the public guide.
+
+
 **Sketch a world. Generate its maps. Walk the routes before you build the game.**
 
 [Buy and download World Route Editor on itch.io](https://hina1221.itch.io/world-route-editor)
