@@ -1,6 +1,34 @@
 # World Route Editor
 
-## Version 1.1.3: one route, three ways to build
+[Get 1.2.0 RC2 on itch.io](https://hina1221.itch.io/world-route-editor) · [繁中圖解](https://shuwei-tv.com/works/routes/)
+
+## 1.2.0 RC2 · Cliffs, ramps and stairs
+
+Extract the ZIP and open world-route-editor/assets/World-Route-Editor.html in a desktop browser. The main canvas supports Traditional Chinese and English. The new elevation tools are labeled in Traditional Chinese.
+
+Choose 岩谷示範 (ravine demo) and 試走 (walk). A and B are one cell apart. Follow the white dots on a 15-step detour via the left ramp. Brown faces mark cliffs, stripes mark stairs and red marks a blocked shot.
+
+Select a connected map and open 岩壁與高程. Paint levels 0–7 with 高度筆. Differences in height create cliffs. Click a cell edge with 岩壁 to block movement and attacks both ways on level ground too. Use 坡道 (ramp) or 石階 (stairs) between walkable cells one level apart. Add stairs between A and B to shorten the walk to one step.
+
+Swap A and B. The editor blocks melee, arrows and magic across walls or between levels, even on a connector. This simulation is separate from Dawnrealm. The Godot blockout uses physical walls and flat markers for connectors, without 3D stair or slope meshes.
+
+Apply your changes. Save and reopen Route JSON for editing. Older routes start at level 0. Generate World and export World JSON for collision data or PNG for a preview. RC2 improves PNG download timing after another export.
+
+## 岩壁與高程｜操作指南
+
+解壓縮後用桌面瀏覽器開啟 World-Route-Editor.html，按「岩谷示範」再按「試走」。白點是路徑，棕色岩面是岩壁，箭頭指向上坡，橫紋是石階，紅線表示射線受阻。
+
+選取已連到起點的地圖，按「岩壁與高程」，用高度筆畫 0–7 層。高差自動形成岩壁，同層也能點兩格交界畫牆，雙向阻擋移動和攻擊。坡道與石階只能連接相差一層的可走格。試著在 A、B 之間加石階，繞路 15 步就縮短成 1 步。
+
+對調 A、B 測試近戰、箭矢和魔法。隔牆或跨層都會受阻，坡階可走也一樣。這是工具內模擬，尚未接入《曙境》主遊戲。Godot 白模保留實體牆，坡階用平面標記，沒有自動產生真正的 3D 斜坡。
+
+套用後儲存 Route JSON，再用「開啟路線檔」讀回。舊檔沒有高程時是第 0 層。生成世界後下載 World JSON 取得碰撞資料，或下載 PNG 預覽。RC2 已改善連續匯出時 PNG 延遲的問題。
+
+File · `World-Route-Editor-Codex-1.2.0-rc2.zip`
+
+SHA-256 `ff0f84b0c3d83ece88fe32269edcd76d799177090e6ea965dbf9cf1267f99e1a`
+
+## One route, three ways to build
 
 Build a village on the 5×5 cards, link the exits, and follow an S-shaped woodland trail to a cave marker. Keep the same editable Route JSON through all three workflows.
 
@@ -10,7 +38,7 @@ Build a village on the 5×5 cards, link the exits, and follow an S-shaped woodla
 
 ![Painted 2D concept of the sample village, S-shaped trail and cave](https://img.itch.zone/aW1hZ2UvNTY0MDY4OS8zNDM5MjQ0OC5wbmc=/original/zWy%2F4W.png)
 
-[Get the complete v1.1.3 package on itch.io](https://hina1221.itch.io/world-route-editor). This GitHub repository is the public guide.
+[Get the complete 1.2.0 RC2 package on itch.io](https://hina1221.itch.io/world-route-editor). This GitHub repository is the public guide.
 
 
 **Sketch a world. Generate its maps. Walk the routes before you build the game.**
@@ -61,7 +89,7 @@ Or give Codex your saved Route JSON to reuse the same layout.
 
 ## What’s in the download
 
-The offline browser editor, the installable Codex Skill, a sample route, a quick-start README, and an illustrated English guide. The editor works in a modern browser without Codex or Node.js; it defaults to English and also offers Traditional Chinese. The optional Skill requires Codex desktop or CLI and Node.js 18 or later.
+The offline browser editor, the installable Codex Skill, a sample route, a quick-start README, and an illustrated English guide. The editor works in a modern browser without Codex or Node.js; it defaults to Traditional Chinese and the main canvas also offers English. The optional Skill requires Codex desktop or CLI and Node.js 18 or later.
 
 This repository is the public guide. [The full installation package is sold on itch.io](https://hina1221.itch.io/world-route-editor).
 
