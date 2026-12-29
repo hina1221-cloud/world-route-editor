@@ -1,14 +1,122 @@
-# World Route Editor
+# AI 世界概念圖 → 32×32 格切片 → 無縫可走世界
 
-English · [繁體中文](README.zh-TW.md) · [Get 1.2.0 RC2 on itch.io](https://hina1221.itch.io/world-route-editor)
+## AI world concept → 32×32-cell chunks → A seamless world you can walk
 
-## 1.2.0 RC2 · Cliffs, ramps and stairs
+World Route Editor 2.0.0 · US$9.97 · 繁中 / English · [繁體中文](README.zh-TW.md) · [itch.io](https://hina1221.itch.io/world-route-editor)
 
-Two tiles touch, yet walking between them takes 15 steps. Add a staircase and the trip takes one. Use this offline map editor to connect areas, shape cliffs and test what a player can reach or hit.
+![原創海角概念圖 · Original cape concept](01-cape.png)
 
-## Quick start
+把自己畫的地圖或有權使用的 AI 概念圖帶進桌面瀏覽器。沿著海岸圈出地形，在房屋之間畫出能走的路，再親自走過切片邊界，看看哪裡需要修。
 
-Choose **World-Route-Editor-Codex-1.2.0-rc2.zip** in the download list. Extract it into a new folder. Open **world-route-editor → assets → World-Route-Editor.html** in a modern desktop browser. No installation needed. The main canvas starts in Traditional Chinese and offers English. The elevation panel currently uses Traditional Chinese. This guide gives its controls in English.
+Bring your own drawing or a licensed AI concept into a desktop browser. Trace the coast, paint a path between houses, then walk across a chunk boundary to check the route.
+
+## 先畫路，再試走 · Paint a route and test it
+
+解壓後開啟 world-route-editor/assets/World-Route-Editor.html。預設「世界地圖設計」。每片預設 32×32 格，每格 8 像素時，完整一片就是 256×256 像素。末片保留實際尺寸。
+
+Extract the ZIP and open the HTML file above. World Map Design opens first. At eight pixels per cell, each full chunk covers 256×256 pixels. Edge chunks keep the remaining pixels.
+
+![世界工作區 · World Map Design](03-world.png)
+
+用套索圈出草原、雪地或村莊，放開即閉合。顏色建議在本機比對色彩，請自行修正。新圖預設阻擋。切回「通行與標記」，畫出可走格、放起點，核對遮罩後按「試走」。地形標註不會替你開路或生成房屋。
+
+Release the lasso to close a region. Check any local color suggestions. Imported images start blocked. In Collision & pins, paint walkable cells and place a start. Confirm the mask and choose Walk. Labels alone do not create paths or buildings.
+
+![海角地形標註 · Cape terrain labels](02-lasso.png)
+
+沿海向右走，世界格從 (127,53) 到 (128,53)，片座標由 (3,1) 變成 (4,1)。這段示範只畫了沿岸通道。
+
+One step from (127,53) to (128,53) crosses from chunk (3,1) to (4,1) without a portal. This example tests a short coastal path.
+
+![實際按鍵試走取樣 · Keyboard walk, sampled steps](14-cross.gif)
+
+## 什麼時候共用圖塊？ · When does sharing help?
+
+切片 ZIP 每片一張 PNG。圖塊共用 ZIP 只共用尺寸及 RGBA 完全相同的格。林湖範例的世界格 (6,0) 和 (33,0) 分屬兩片，都引用圖塊 ID 1。6,868 格只需 19 種圖塊。海角圖的 24,576 格全都不同，直接切 PNG 反而少 134,111 bytes。
+
+Tile ZIP stores one PNG per chunk. Shared tiles ZIP reuses only cells with identical dimensions and RGBA values. Lake cells (6,0) and (33,0) sit in different chunks but share tile ID 1. Only 19 distinct tiles cover 6,868 cells. All 24,576 cape cells were unique, so ordinary chunks saved 134,111 bytes.
+
+|樣本 / Sample|PNG|JSON|ZIP|初載 / First assets|
+|---|---:|---:|---:|---:|
+|林湖 Lake|43,089 → 880|18,567 → 32,394|64,300 → 34,768|35,172 → 20,248|
+|細紋 Detail|301,251 → 290,079|18,585 → 51,827|322,480 → 343,498|192,700 → 320,686|
+|海角 Cape|4,429,694 → 4,429,378|59,326 → 195,661|4,494,184 → 4,628,295|1,801,079 → 4,031,637|
+
+單位為 bytes。每組由一般切片到共用圖塊。初載計算解包後的 manifest、起點周圍最多九片索引和所需圖片或整頁圖集。編輯時讀入全圖，試走保留本機編碼資料。這不是網路串流或總記憶體用量。
+
+Values are bytes, ordinary chunks → shared tiles. First assets include the unpacked manifest, up to nine nearby chunk indexes and required images or full atlas pages. Editing loads the full image. Walking keeps encoded data locally. These figures measure neither network streaming nor total memory.
+
+原圖與編輯資料請另外保存整圖 JSON。兩種 ZIP 是引擎交接資料。保留原始 PNG 及獨立備份。
+
+Save image JSON separately to keep the original and edits. Both ZIP formats are runtime handoffs. Keep the source PNG and a backup.
+
+## 從黃昏走到夜晚 · Dusk, night and exploration
+
+調整時間、速度及探索霧濃淡。走過會揭露，村莊可免探索霧，夜色仍會改變。光照和探索只供預覽。
+
+Change the clock, speed and fog density. Walking reveals the map. Villages can stay fog-free while following the day cycle. Lighting and exploration state are preview-only.
+
+![黃昏 · Dusk](05-dusk.png)
+
+![入夜與探索 · Night and exploration](06-fog.png)
+
+## 區塊地圖設計 · Area Map Design
+
+想逐區設計，可以切到舊卡片模式。接通出口、指定種子、生成世界，試走後沿路返回。相對出口且配置相容時可連續行走，其他布局使用區域切換。切換分頁保留當次進度，關閉前兩份專案各自另存。區塊模式保存 Route JSON 與種子。
+
+Switch to cards to build one region at a time. Link exits, choose a seed, generate the world and walk back. Compatible opposing exits support continuous travel. Other layouts use area transitions. Switching tabs preserves the current session. Save both projects separately before closing. Keep the area Route JSON and seed.
+
+![區塊卡片與連結 · Area cards and links](04-area.png)
+
+同一段岸線可以指定為海或湖。下面兩張動圖取自同一鏡頭，沙岸有細浪，灰褐湖岸只留漣漪。動圖為實際畫面取樣，匯出 PNG 是靜態圖。
+
+Compare sea waves and lake ripples from the same viewpoint. GIFs sample the running preview. Exported PNGs are static.
+
+![海浪 · Waves](15-sea.gif)
+
+![湖岸漣漪 · Lake ripples](16-lake.gif)
+
+## 村莊、坡階與地底 · Villages, elevation and floors
+
+在普通村莊配置住宅、商店與鐵匠鋪，選擇屋頂、牆面、門窗和朝向。「城鎮」地形只鋪地表。屋簷提供局部遮擋。
+
+Place homes, shops and forges in a regular village. Choose roofs, walls, doors, windows and facing. Town terrain alone paints ground. Eaves partially overlap the walk marker.
+
+![可換部件與四向入口 · Interchangeable parts and entrances](13-village.png)
+
+用坡道或石階連接高差，檢查牆壁和射線。指定地表入口，建立山洞或石砌地監，逐層設定上下樓梯並折返。上樓階面抬高，下樓逐階變暗。
+
+Connect elevations, test walls and sight lines, then place a surface entrance. Build cave or masonry floors with linked stairs. Raised steps lead up and recessed steps lead down.
+
+![高程石階 · Elevation steps](09-steps.png)
+
+![山洞 · Cave floor](07-cave.png)
+
+![石砌地監 · Masonry dungeon](08-masonry.png)
+
+## 區域風貌 · Area terrain
+
+![熔岩與暗岩 · Lava fissures](10-volcano.png)
+
+![水底遺跡 · Underwater ruins](11-underwater.png)
+
+![冰裂與雪脊 · Ice fractures and snowdrifts](12-snow.png)
+
+以上區塊美術使用 2D 繪製。整圖模式的套索不會將圖片自動套用這些效果。遊戲端需自行實作載入、動態與碰撞。Godot 4 範例限地表白模，未支援地下樓層或整圖匯入。
+
+These are 2D area tools. Lasso labels do not apply area rendering to an imported picture. Runtime loading, animation and collision require engine integration. The Godot 4 blockout covers the surface only. It does not import image projects or underground floors.
+
+快速指南和主要說明含中英文，部分技術參考僅有單一語言。舊 PDF 只供早期區塊工具參考。編輯器離線使用，概念圖需自備，無須 API 金鑰。
+
+Quick start and main instructions include English and Traditional Chinese. Some technical notes are in one language. The legacy PDF covers earlier area tools. Bring your own artwork. The offline editor needs no API key.
+
+[itch.io · World Route Editor](https://hina1221.itch.io/world-route-editor)
+
+World-Route-Editor-2.0.0.zip · 3330505 B · SHA-256
+
+`27d127924383cbe86d40989b2a82a26d35734657ee8701bfcbf16b79862f5baf`
+
+## 區塊工具示範 · Area mode tutorial
 
 ### 1. Walk around the cliff
 
@@ -34,94 +142,3 @@ Click empty canvas space to add a map. Link exits on different cards to form a r
 
 **Block or connect.** A height change creates a cliff. On level ground, click an edge with Wall to block movement and attacks both ways. Place Ramp or Stairs between walkable tiles exactly one level apart. For a two-level climb, add a landing.
 
-## Save, reopen and export
-
-Choose Apply to route or Use demo route. Choose **Save Route JSON** to keep editing later. Use **Open Route JSON** to reload it. Older files without elevation start at level 0. Keep a copy before editing.
-
-Choose **Generate World** and walk with the arrow keys. **Export World JSON** saves gates and collision data. **Export Current Area PNG** saves a preview of one area. RC2 improves PNG download timing after a JSON export.
-
-Cave entrances are markers. The Godot blockout includes wall collision and flat ramp and stair markers. It does not build 3D slopes.
-
-File · `World-Route-Editor-Codex-1.2.0-rc2.zip`
-
-SHA-256 `ff0f84b0c3d83ece88fe32269edcd76d799177090e6ea965dbf9cf1267f99e1a`
-
-## Generate from a prompt in Codex
-
-After installing the included Skill, ask:
-
-> Generate a village with two walkable paths: one to a snowy forest and one to a swamp. Add a cave to the forest. Export a PNG for each map and export World JSON.
-
-Or give Codex your saved Route JSON to reuse the same layout.
-
-## What’s in the download
-
-The offline browser editor, the installable Codex Skill, a sample route, a quick-start README, and an illustrated English guide. The editor works in a modern browser without Codex or Node.js. It defaults to Traditional Chinese and the main canvas also offers English. The optional Skill requires Codex desktop or CLI and Node.js 18 or later.
-
-This repository is the public guide. [The full installation package is sold on itch.io](https://hina1221.itch.io/world-route-editor).
-
-
-## Updates
-
-Major version updates will be announced separately.
-
-## Archive · Earlier workflows and v1.0.8 examples
-
-These examples show earlier controls and cave behavior. For the current release, follow the RC2 guide above.
-
-<details>
-<summary>View legacy examples</summary>
-
-### One route, three ways to build
-
-Build a village on the 5×5 cards, link the exits, and follow an S-shaped woodland trail to a cave marker. Keep the same editable Route JSON through all three workflows.
-
-1. **Lightweight web / 2D:** keep the original generator and exports. Reuse tiles in your game for a smaller download; preview PNGs are not a tileset.
-2. **Polished 2D:** export the selected map and exact anchors to guide GPT art. Match the connected regions without changing playability. Large painted backgrounds can use more memory than reusable tiles.
-3. **Godot 4 3D:** use world data for the walkable layout and the AI concept as art direction. The included demo has been walked from village to cave marker and back. It is a 3D blockout, not automatic image-to-3D, finished art, or a cave interior.
-
-![Painted 2D concept of the sample village, S-shaped trail and cave](https://img.itch.zone/aW1hZ2UvNTY0MDY4OS8zNDM5MjQ0OC5wbmc=/original/zWy%2F4W.png)
-
-[Get the complete 1.2.0 RC2 package on itch.io](https://hina1221.itch.io/world-route-editor). This GitHub repository is the public guide.
-
-
-**Sketch a world. Generate its maps. Walk the routes before you build the game.**
-
-[Buy and download World Route Editor on itch.io](https://hina1221.itch.io/world-route-editor)
-
-World Route Editor is a lightweight game map editor for building connected villages, forests, coastlines, and other game areas. Use the offline visual editor to plan routes, or use the included Codex Skill to generate from a prompt or saved route plan.
-
-### From route layout to actual game maps
-
-The built-in example starts in **Harbor Village**. Its east exit leads to **Northern Pine Forest**. Its south exit leads to **Stormy Hill**, with a cave in the snow. The preview below shows the three actual PNG exports arranged together; the arrows show how they connect. The tool exports one map PNG per area, plus connected world data.
-
-![Actual generated map PNGs: Harbor Village, Northern Pine Forest, and Stormy Hill](https://img.itch.zone/aW1hZ2UvNTY0MDY4OS8zNDExNTcyMy5wbmc=/original/75fIgS.png)
-
-### Quick start in the browser · v1.0.8
-
-1. **Build on a 5 × 5 grid.** Add a map by clicking open space. Drag a card’s center to move it. Drag its lower-right handle to make a flat wide map, a tall map, or a square. The generated terrain follows the card’s proportions.
-2. **Connect roads.** Click one of the 16 outer cells on the first card, then an outer cell on a second card. Each outer cell is a distinct connection point.
-3. **Draw an S or a loop.** Click the pencil on a map card and sketch an S-curve or one continuous closed circle. Click **Save guide**, then **Generate World** to see the resulting walkable corridor or loop. The guide shapes the terrain without painting your sketch onto the map. Keep the circle well clear of the edge for a clean loop.
-4. **Connect two cave entrances.** Add a second card with **Cave** terrain. Open **Cave Markers**, choose **Place Caves**, and place one mouth in any of the 25 cells on each card. Click the two cave icons in order, or drag one onto the other. Generate the world, enter the cave, and return through the paired mouth. You can add other cave pairs for more passages or underground levels.
-5. **Test and save.** Walk with the arrow keys or on-screen arrows. Use **Save Route JSON** to keep the editable plan and **Load Route JSON** to reopen it. Export **World JSON** for connected map data or save an individual map as a **PNG**.
-
-### Real v1.0.8 demonstrations
-
-#### 1. S-shaped route
-
-![S-shaped sketch on the 5 × 5 grid and its generated route](https://img.itch.zone/aW1hZ2UvNTY0MDY4OS8zNDE2MzMxOC5wbmc=/original/6pUOAo.png)
-
-#### 2. Circular route
-
-![Closed circle sketch and the generated walkable loop](https://img.itch.zone/aW1hZ2UvNTY0MDY4OS8zNDE2MzMxNy5wbmc=/original/XN16J6.png)
-
-#### 3. Paired caves and an underground map
-
-![Place two cave mouths, connect them, and enter the underground map](https://img.itch.zone/aW1hZ2UvNTY0MDY4OS8zNDE2MzMxOS5wbmc=/original/GBRxpC.png)
-
-#### 4. Resize to wide, tall, or square
-
-![Quick demo of dragging the lower-right handle](https://img.itch.zone/aW1hZ2UvNTY0MDY4OS8zNDE2MzM1MS5naWY=/original/zrUjdv.gif)
-
-
-</details>
